@@ -72,9 +72,9 @@ export const taskGroups = [
 { groupId: "beräkna nytt värde, många år", area: "Procent", subArea: "Procentuell förändring och förändringsfaktor", courses: ["Ma1a", "Ma1b", "Ma1c"], calculator: true, difficulty: 2, versions: [
 { id: 55, versionLabel: "A", question: "Du sätter in 40 000 kr på ett sparkonto med 3% ränta. Hur mycket pengar har du på kontot efter 10 år om du inte sätter in eller tar ut något under denna period?", solution: "\\( 40 000 \\cdot 1,03^{10} = 53 757\\) kr.", exp: "Räntan ger förändringsfaktorn \\(1+0,03=1,03\\) per år. Efter 10 år multipliceras startbeloppet med faktorn 10 gånger: \\(40000\\cdot1,03^{10}\\approx53757\\) kr." },
 { id: 56, versionLabel: "B", question: "Du köper en motorcykel för 92 500 kr. Motorcykelns värde minskar med 7% per år. Hur mycket är motorcykeln värd 6 år efter att du köpt den?", solution: "\\( 92 500 \\cdot 0,93^6 = 59 847\\) kr.", exp: "Efter en minskning med 7% återstår faktorn \\(1-0,07=0,93\\) varje år. Efter 6 år är värdet \\(92500\\cdot0,93^6\\approx59847\\) kr." },
-{ id: 57, versionLabel: "C", question: "Du sätter in 12 800 kr på ett konto. Pengarna ökar med 3,5% per år. Hur mycket finns på kontot efter 9 år?", solution: "\\( 12 800 \\cdot 1,035^9 = 17 440 \\) kr.", exp: "Årsfaktorn är \\(1+0,035=1,035\\). Upprepa förändringen i 9 år: \\(12800\\cdot1,035^9\\approx17440\\) kr." },
+{ id: 57, versionLabel: "C", question: "Du sätter in 12 800 kr på ett konto. Pengarna ökar med 3,5% per år. Hur mycket finns på kontot efter 9 år?", solution: "\\( 12 800 \\cdot 1,035^9 = 17 445 \\) kr.", exp: "Förändringsfaktorn är \\(1+0,035=1,035\\). Upprepa förändringen i 9 år: \\(12800\\cdot1,035^9\\approx17445\\) kr." },
 { id: 58, versionLabel: "D", question: "Du köper en båt för 145 000 kr. Båtens värde minskar med 4,5% per år. Hur mycket är båten värd efter 7 år?", solution: "\\( 145 000 \\cdot 0,955^7 = 105 049 \\) kr.", exp: "Vid en årlig minskning på 4,5% är förändringsfaktorn \\(1-0,045=0,955\\). Efter 7 år blir värdet \\(145000\\cdot0,955^7\\approx105049\\) kr." },
-{ id: 59, versionLabel: "E", question: "En investering på 23 500 kr växer med 6,2% per år. Hur mycket är investeringen värd efter 5 år?", solution: "\\( 23 500 \\cdot 1,062^5 = 31 923 \\) kr.", exp: "Tillväxtfaktorn per år är \\(1+0,062=1,062\\). Efter 5 år är värdet \\(23500\\cdot1,062^5\\approx31923\\) kr." },
+{ id: 59, versionLabel: "E", question: "En investering på 23 500 kr växer med 6,2% per år. Hur mycket är investeringen värd efter 5 år?", solution: "\\( 23 500 \\cdot 1,062^5 = 31 746 \\) kr.", exp: "Förändringsfaktorn per år är \\(1+0,062=1,062\\). Efter 5 år är värdet \\(23500\\cdot1,062^5\\approx31746\\) kr." },
 { id: 60, versionLabel: "F", question: "Du köper en dator för 18 900 kr. Datorns värde minskar med 12% per år. Hur mycket är datorn värd efter 4 år?", solution: "\\( 18 900 \\cdot 0,88^4 = 11 334 \\) kr.", exp: "Efter en minskning med 12% återstår \\(100\\%-12\\%=88\\%\\), alltså faktorn \\(0,88\\) per år. Efter 4 år: \\(18900\\cdot0,88^4\\approx11334\\) kr." },
 { id: 61, versionLabel: "G", question: "Du köper en bil för 80 000 kr. Bilens värde minskar med 6% per år. Hur mycket är bilen värd 8 år efter att du köpt den?", solution: "\\( 80 000 \\cdot 0,94^8 = 48 766\\) kr.", exp: "Årsfaktorn vid en värdeminskning på 6% är \\(1-0,06=0,94\\). Efter 8 år är värdet \\(80000\\cdot0,94^8\\approx48766\\) kr." },
 ] },
@@ -103,7 +103,7 @@ export const taskGroups = [
 { id: 75, versionLabel: "C", question: "Värdet på en aktie ökar första veckan med 12%. Veckan därpå ökar den med ytterliggare 5%. Sista veckan minskar den med 20%. Vad är den totala procentuella förändringen? Svara exakt.", solution: "Den har minskat med 5,92%.", exp: "Multiplicera förändringsfaktorerna: \\(1,12\\cdot1,05\\cdot0,80=0,9408\\). Slutvärdet är 94,08% av startvärdet, alltså en minskning med \\(100\\%-94,08\\%=5,92\\%\\)." },
 ] },
 { groupId: "total förändringsfaktor 2", area: "Procent", subArea: "Procentuell förändring och förändringsfaktor", courses: ["Ma1a", "Ma1b", "Ma1c"], calculator: true, difficulty: 2, versions: [
-{ id: 76, versionLabel: "A", question: "Antalet träd i Trollskogen har de senaste åren ökat med 8,5% per år. Med hur många procent har antalet träd ökat de senaste 4 åren? Svara i procentform med en decimal.", solution: "Svar: \\( 1,085^4 = 1,3856\\). Antalet träd har ökat med 38,6%.", exp: "Förändringsfaktorn per år är \\(1,085\\). Efter fyra år är den totala faktorn \\(1,085^4=1,3856\\). Ökningen är \\((1,3856-1)\\cdot100\\%=38,56\\%\\), avrundat till 38,6%." },
+{ id: 76, versionLabel: "A", question: "Antalet träd i Trollskogen har de senaste åren ökat med 8,5% per år. Med hur många procent har antalet träd ökat de senaste 4 åren? Svara i procentform med en decimal.", solution: "Svar: \\( 1,085^4 = 1,3859\\). Antalet träd har ökat med 38,6%.", exp: "Förändringsfaktorn per år är \\(1,085\\). Efter fyra år är den totala faktorn \\(1,085^4=1,3859\\). Ökningen är \\((1,3859-1)\\cdot100\\%=38,59\\%\\), avrundat till 38,6%." },
 { id: 77, versionLabel: "B", question: "Din nya TV förväntas minska i värde med 14% per år. Med hur många procent har TV:n minskat i värde efter 5 år? Svara i procent med en decimal.", solution: "Svar: \\( 0,86^5 = 0,470427\\). Värdet har minskat med 53,0%.", exp: "Årsfaktorn är \\(1-0,14=0,86\\). Efter fem år återstår \\(0,86^5\\approx0,470427\\), alltså cirka 47,0% av värdet. Minskningen är \\(100\\%-47,0\\%=53,0\\%\\)." },
 { id: 78, versionLabel: "C", question: "Du sätter in pengar på ett sparkonto med 4% ränta. Med hur många procent har värdet av pengarna ökat efter 3 år? Svara i procent med en decimal.", solution: "Svar: \\( 1,04^3 = 1,124864\\). Pengarnas värde har ökat med 12,5%.", exp: "Räntan ger faktorn \\(1,04\\) per år. Efter tre år är totalfaktorn \\(1,04^3=1,124864\\). Ökningen är \\((1,124864-1)\\cdot100\\%=12,4864\\%\\), avrundat till 12,5%." },
 ] },
@@ -1040,7 +1040,7 @@ solution: "Svar: 2"
 { id: 741, versionLabel: "B", question: "Bestäm \\(n\\) om \\( 2^4 \\cdot 3^8 = 9^n \\cdot 6^4 \\). (NP Ma1bc).", solution: "Svar: \\( n=2 \\)." },
 { id: 742, versionLabel: "C", question: "Bestäm \\(a\\) och \\(b\\) så att \\( 6^3 \\cdot 8^2 = 2^a \\cdot 3^b \\).", solution: "Svar: \\(a=9\\) och \\(b=3\\)." },
 { id: 743, versionLabel: "D", question: "Bestäm \\(n\\) om \\( 3^5 \\cdot 27^2 = 9^n \\cdot 3^4 \\).", solution: "Svar: \\( n=3,5 \\)." },
-{ id: 744, versionLabel: "E", question: "Bestäm \\(a\\) och \\(b\\) så att \\( 4^3 \\cdot 12^3 = 3^a \\cdot 2^b \\).", solution: "Svar: \\(a=3\\) och \\(b=9\\)." },
+{ id: 744, versionLabel: "E", question: "Bestäm \\(a\\) och \\(b\\) så att \\( 4^3 \\cdot 12^3 = 3^a \\cdot 2^b \\).", solution: "Svar: \\(a=3\\) och \\(b=12\\)." },
 ]  },
 { groupId: "Potensekvationer 1", area: "Potenslagar och potensekvationer", subArea: "Potensekvationer", courses: ["Ma1a", "Ma1b", "Ma1c", "Ma2a", "Ma2b","Ma2c"], difficulty: 1, versions: [
 { id: 745, versionLabel: "A", question: "Lös ekvationen \\( x^2=9 \\).", solution: "Svar: \\( x_1=3 \\) och \\( x_2=-3.\\)" },
@@ -1063,7 +1063,7 @@ solution: "Svar: 2"
 { id: 758, versionLabel: "C", question: "En investering på 20 000 kr är efter två år värd 22 050 kr. Beräkna den årliga tillväxtfaktorn och ange årsräntan i procent.", solution: "Lös ekvationen \\( 20000 \\cdot x^2=22050 \\). Det ger dig lösningen \\( x=1,05 \\). Svar: Årsräntan är 5%." },
 { id: 759, versionLabel: "D", question: "Du köper en maskin för 80 000 kr. Efter tre år är den värd 68 921 kr. Beräkna den årliga värdeminskningen i procent.", solution: "Lös ekvationen \\( 80000 \\cdot x^3=68921 \\). Det ger dig lösningen \\( x=0,95 \\). Svar: Värdeminskningen är 5% per år." },
 { id: 760, versionLabel: "E", question: "En befolkning är 12 000 invånare. Efter fem år har den vuxit till 13 891 invånare. Beräkna den årliga procentuella ökningen.", solution: "Lös ekvationen \\( 12000 \\cdot x^5=13891 \\). Det ger dig lösningen \\( x=1,03 \\). Svar: Den årliga ökningen är 3%." },
-{ id: 761, versionLabel: "F", question: "Erik har räknat antalet fiskar i sin damm. Vid den första mätningen var det 61 fiskar i dammen. Tre veckor senare var det 83 fiskar i dammen. Förutsätt att antalet fiskar ökar exponentiellt. Med hur många procent ökar antalet fiskar varje vecka?", solution: "Lös ekvationen \\( 61 \\cdot x^3=83 \\). Det ger dig lösningen \\( x=1,108 \\). Svar: Antalet ökar med 10,8% varje år." },
+{ id: 761, versionLabel: "F", question: "Erik har räknat antalet fiskar i sin damm. Vid den första mätningen var det 61 fiskar i dammen. Tre veckor senare var det 83 fiskar i dammen. Förutsätt att antalet fiskar ökar exponentiellt. Med hur många procent ökar antalet fiskar varje vecka?", solution: "Lös ekvationen \\( 61 \\cdot x^3=83 \\). Det ger dig lösningen \\( x=1,108 \\). Svar: Antalet ökar med 10,8% varje vecka." },
 { id: 762, versionLabel: "G", question: "I en stor skog finns det 10 000 st träd år 2020. Sex år senare uppskattar man antalet träd till 16 000 st. Med hur många procent ökar antalet träd per år om du förutsätter att det ökar med lika många procent varje år?", solution: "Lös ekvationen \\( 10000 \\cdot x^6=16000 \\). Det ger dig lösningen \\( x=1,08 \\). Svar: Det ökar med 8% varje år." },
 { id: 763, versionLabel: "H", question: "Temperaturen i en bastu är 20°C. 10 minuter efter att man har börjat elda har temperaturen ökat till 25°C. Temperaturen ökade exponentiellt. Med hur många procent ökade temperaturen per minut? (NP 1b, 1c)", solution: "Temperaturen ökar med 2,3%." }
 ] },
@@ -1150,7 +1150,7 @@ solution: "Svar: 2"
 { id: 817, versionLabel: "F", question: "Faktorisera uttrycket: \\( 16a^2-b^2. \\)", solution: "\\( (4a-b)(4a+b) \\)", exp: "Faktorisera uttrycket med hjälp av konjugatregeln. Tänk på att \\( 16a^2=(4a)^2 \\) och \\( b^2=b^2 \\)." },
 ] },
 { groupId: "Faktorisera heltal med kvadreringsregeln", area: "Konjugat / Kvadrering", subArea: "Faktorisera", courses: ["Ma2a", "Ma2b", "Ma2c"], difficulty: 2, versions: [
-{ id: 818, versionLabel: "A", question: "Elias menar att man kan skriva talet 6724 som en kvadrat eftersom \\( 6724=6400+320+4 \\).<br>Vilket tal i kvadrat blir 6724? Förklara hur han tänker.", solution: "\\( 6400+320+4=80^2+2\\cdot40\\cdot2+2^2 \\)<br>\\(=(80+2)^2=82^2\\)<br>Talet vi söker är alltså 82. " },
+{ id: 818, versionLabel: "A", question: "Elias menar att man kan skriva talet 6724 som en kvadrat eftersom \\( 6724=6400+320+4 \\).<br>Vilket tal i kvadrat blir 6724? Förklara hur han tänker.", solution: "\\( 6400+320+4=80^2+2\\cdot80\\cdot2+2^2 \\)<br>\\(=(80+2)^2=82^2\\)<br>Talet vi söker är alltså 82. " },
 { id: 819, versionLabel: "B", question: "Liam menar att man kan skriva talet 5041 som en kvadrat eftersom \\( 5041=4900+140+1 \\).<br>Vilket tal i kvadrat blir 5041? Förklara hur han tänker.", solution: "\\( 4900+140+1=70^2+2\\cdot70\\cdot1+1^2 \\)<br>\\(=(70+1)^2=71^2\\)<br>Talet vi söker är alltså 71. " },
 { id: 820, versionLabel: "C", question: "Maja menar att man kan skriva talet 6561 som en kvadrat eftersom \\( 6561=6400+160+1 \\).<br>Vilket tal i kvadrat blir 6561? Förklara hur hon tänker.", solution: "\\( 6400+160+1=80^2+2\\cdot80\\cdot1+1^2 \\)<br>\\(=(80+1)^2=81^2\\)<br>Talet vi söker är alltså 81. " },
 { id: 821, versionLabel: "D", question: "Noah menar att man kan skriva talet 8649 som en kvadrat eftersom \\( 8649=8100+540+9 \\).<br>Vilket tal i kvadrat blir 8649? Förklara hur han tänker.", solution: "\\( 8100+540+9=90^2+2\\cdot90\\cdot3+3^2 \\)<br>\\(=(90+3)^2=93^2\\)<br>Talet vi söker är alltså 93. " },
@@ -1210,25 +1210,25 @@ solution: "Svar: 2"
 { id: 859, versionLabel: "Ex", example: "\"Bestäm \\(f(3)\\)\" betyder \"bestäm funktionens värde när \\(x=3\\)\".<br>Exempelvis om \\(f(x)=5-2x\\) så är \\(f(4)=5-2\\cdot4=5-8=-3\\)." },
 ] },
 { groupId: "Bestäm f(a) - nivå 2", area: "Funktioner", subArea: "f(x) algebraiskt", courses: ["Ma1a", "Ma1b", "Ma1c", "Ma2a", "Ma2b", "Ma2c"], difficulty: 2, versions: [
-{ id: 860, versionLabel: "A", question: "Funktionen \\( f(x)=x^2-4x+1 \\) är given. Bestäm \\( f(3) \\).", solution: "\\( f(3)=-2 \\)"},
-{ id: 861, versionLabel: "B", question: "Funktionen \\( f(x)=(x+2)(x-1) \\) är given. Bestäm \\( f(4) \\).", solution: "\\( f(4)=18 \\)" },
-{ id: 862, versionLabel: "C", question: "Funktionen \\( f(x)=2x^2-3x+4 \\) är given. Bestäm \\( f(-2) \\).", solution: "\\( f(-2)=18 \\)"},
-{ id: 863, versionLabel: "D", question: "Bestäm \\( g(3) \\) då \\( g(x)=x+10^x \\).", solution: "\\( g(3)=1003 \\)" },
-{ id: 864, versionLabel: "E", question: "Bestäm \\( h(4) \\) då \\( h(x)=2^x-3x \\).", solution: "\\( h(4)=4 \\)"},
-{ id: 865, versionLabel: "F", question: "Funktionen \\( f(x)=-x^2+6x \\) är given. Bestäm \\( f(3) \\).", solution: "\\( f(3)=9 \\)" },
-{ id: 866, versionLabel: "G", question: "Funktionen \\( f(x)=\\frac{x^2+6}{x} \\) är given. Bestäm \\( f(-2) \\).", solution: "\\( f(-2)=5 \\)" },
+{ id: 860, versionLabel: "A", question: "Funktionen \\( f(x)=x^2-4x+1 \\) är given. Bestäm \\( f(3) \\).", solution: "\\( f(3)=-2 \\)", exp: "\\( f(3)=3^2-4\\cdot3+1=9-12+1=-2 \\)" },
+{ id: 861, versionLabel: "B", question: "Funktionen \\( f(x)=(x+2)(x-1) \\) är given. Bestäm \\( f(4) \\).", solution: "\\( f(4)=18 \\)", exp: "\\( f(4)=(4+2)(4-1)=6\\cdot3=18 \\)" },
+{ id: 862, versionLabel: "C", question: "Funktionen \\( f(x)=2x^2-3x+4 \\) är given. Bestäm \\( f(-2) \\).", solution: "\\( f(-2)=18 \\)", exp: "\\( f(-2)=2(-2)^2-3(-2)+4=2(4)+6+4=8+6+4=18 \\)" },
+{ id: 863, versionLabel: "D", question: "Bestäm \\( g(3) \\) då \\( g(x)=x+10^x \\).", solution: "\\( g(3)=1003 \\)", exp: "\\( g(3)=3+10^3=3+1000=1003 \\)" },
+{ id: 864, versionLabel: "E", question: "Bestäm \\( h(4) \\) då \\( h(x)=2^x-3x \\).", solution: "\\( h(4)=4 \\)", exp: "\\( h(4)=2^4-3(4)=16-12=4 \\)" },
+{ id: 865, versionLabel: "F", question: "Funktionen \\( f(x)=-x^2+6x \\) är given. Bestäm \\( f(3) \\).", solution: "\\( f(3)=9 \\)", exp: "\\( f(3)=-3^2+6(3)=-9+18=9 \\)" },
+{ id: 866, versionLabel: "G", question: "Funktionen \\( f(x)=\\frac{x^2+6}{x} \\) är given. Bestäm \\( f(-2) \\).", solution: "\\( f(-2)=5 \\)", exp: "\\( f(-2)=\\frac{(-2)^2+6}{-2}=\\frac{4+6}{-2}=\\frac{10}{-2}=-5 \\)" },
 { id: 867, versionLabel: "H", question: "Bestäm \\( h(-3) \\) då \\( h(x)=\\frac{x}{2-x} \\). Svara i decimalform.", solution: "\\( h(-3)=-0,6 \\)", exp: "\\( h(-3)=\\frac{-3}{2-(-3)}=\\frac{-3}{5}=-0,6 \\)"},
 ] },
 { groupId: "Lös linjära ekvationer med f(x)", area: "Funktioner", subArea: "f(x) algebraiskt", courses: ["Ma1a", "Ma1b", "Ma1c"], difficulty: 1, versions: [
-{ id: 868, versionLabel: "A", question: "Utgå från funktionen \\( f(x)=2-8x \\) och lös ekvationen \\( f(x)=66.\\)", solution: "\\( x=-8 \\)"},
-{ id: 869, versionLabel: "B", question: "Utgå från funktionen \\( f(x)=3x+5 \\) och lös ekvationen \\( f(x)=20.\\)", solution: "\\( x=5 \\)" },
-{ id: 870, versionLabel: "C", question: "Utgå från funktionen \\( f(x)=\\frac{2x}{5} \\) och lös ekvationen \\( f(x)=30.\\)", solution: "\\( x=75 \\)"},
-{ id: 871, versionLabel: "D", question: "Funktionen \\( f(x)=-4-2x \\) är given. Hitta ett värde på \\( x \\) sådant att \\( f(x)=6.\\)", solution: "\\( x=-5 \\)" },
-{ id: 872, versionLabel: "E", question: "Funktionen \\( f(x)=7x-4 \\) är given. Lös ekvationen \\( f(x)=24.\\)", solution: "\\( x=4 \\)"},
-{ id: 873, versionLabel: "F", question: "Utgå från funktionen \\( f(x)=5x+2 \\) och lös ekvationen \\( f(x)=17.\\)", solution: "\\( x=3 \\)" },
-{ id: 874, versionLabel: "G", question: "Utgå från funktionen \\( f(x)=9-2x \\). Hitta ett \\( x \\) sådant att \\( f(x)=-3.\\)", solution: "\\( x=6 \\)" },
-{ id: 875, versionLabel: "H", question: "Utgå från funktionen \\( f(x)=8x-6 \\). Hitta ett \\( x \\) sådant att \\( f(x)=26.\\)", solution: "\\( x=4 \\)" },
-{ id: 876, versionLabel: "I", question: "Utgå från funktionen \\( f(x)=2x+11 \\) och lös ekvationen \\( f(x)=25.\\)", solution: "\\( x=7 \\)" },
+{ id: 868, versionLabel: "A", question: "Utgå från funktionen \\( f(x)=2-8x \\) och lös ekvationen \\( f(x)=66.\\)", solution: "\\( x=-8 \\)", exp: "Eftersom \\( f(x)=66 \\) så skriver vi<br>\\(2-8x=64\\)<br>\\( -8x=64 \\)<br>\\( x=-8 \\)" },
+{ id: 869, versionLabel: "B", question: "Utgå från funktionen \\( f(x)=3x+5 \\) och lös ekvationen \\( f(x)=20.\\)", solution: "\\( x=5 \\)", exp: "Eftersom \\( f(x)=20 \\) så skriver vi<br>\\(3x+5=20\\)<br>\\( 3x=15 \\)<br>\\( x=5 \\)" },
+{ id: 870, versionLabel: "C", question: "Utgå från funktionen \\( f(x)=\\frac{2x}{5} \\) och lös ekvationen \\( f(x)=30.\\)", solution: "\\( x=75 \\)", exp: "Eftersom \\( f(x)=30 \\) så skriver vi<br>\\(\\frac{2x}{5}=30\\)<br>\\( 2x=150 \\)<br>\\( x=75 \\)" },
+{ id: 871, versionLabel: "D", question: "Funktionen \\( f(x)=-4-2x \\) är given. Hitta ett värde på \\( x \\) sådant att \\( f(x)=6.\\)", solution: "\\( x=-5 \\)", exp: "Eftersom \\( f(x)=6 \\) så skriver vi<br>\\(-4-2x=6\\)<br>\\( -2x=10 \\)<br>\\( x=-5 \\)" },
+{ id: 872, versionLabel: "E", question: "Funktionen \\( f(x)=7x-4 \\) är given. Lös ekvationen \\( f(x)=24.\\)", solution: "\\( x=4 \\)", exp: "Eftersom \\( f(x)=24 \\) så skriver vi<br>\\(7x-4=24\\)<br>\\( 7x=28 \\)<br>\\( x=4 \\)" },
+{ id: 873, versionLabel: "F", question: "Utgå från funktionen \\( f(x)=5x+2 \\) och lös ekvationen \\( f(x)=17.\\)", solution: "\\( x=3 \\)", exp: "Eftersom \\( f(x)=17 \\) så skriver vi<br>\\(5x+2=17\\)<br>\\( 5x=15 \\)<br>\\( x=3 \\)" },
+{ id: 874, versionLabel: "G", question: "Utgå från funktionen \\( f(x)=9-2x \\). Hitta ett \\( x \\) sådant att \\( f(x)=-3.\\)", solution: "\\( x=6 \\)", exp: "Eftersom \\( f(x)=-3 \\) så skriver vi<br>\\(9-2x=-3\\)<br>\\( -2x=-12 \\)<br>\\( x=6 \\)" },
+{ id: 875, versionLabel: "H", question: "Utgå från funktionen \\( f(x)=8x-6 \\). Hitta ett \\( x \\) sådant att \\( f(x)=26.\\)", solution: "\\( x=4 \\)", exp: "Eftersom \\( f(x)=26 \\) så skriver vi<br>\\(8x-6=26\\)<br>\\( 8x=32 \\)<br>\\( x=4 \\)" },
+{ id: 876, versionLabel: "I", question: "Utgå från funktionen \\( f(x)=2x+11 \\) och lös ekvationen \\( f(x)=25.\\)", solution: "\\( x=7 \\)", exp: "Eftersom \\( f(x)=25 \\) så skriver vi<br>\\(2x+11=25\\)<br>\\( 2x=14 \\)<br>\\( x=7 \\)" },
 { id: 877, versionLabel: "J", question: "Givet \\( f(x)=6x-1 \\), lös ekvationerna:<br>a) \\( f(x)=35\\)<br>b) \\( f(x)=-7\\)", solution: "a) \\( x=6 \\)<br>b)  \\( x=-1 \\)" },
 { id: 878, versionLabel: "K", question: "Givet \\( f(x)=1-4x \\), lös ekvationerna:<br>a) \\( f(x)=9\\)<br>b) \\( f(x)=-11\\)", solution: "a) \\( x=-2 \\)<br>b)  \\( x=3 \\)" },
 ] },
@@ -1270,7 +1270,7 @@ solution: "Svar: 2"
 { id: 901, versionLabel: "A", question: "Funktionen \\( f(x)=10x+b \\) korsar \\(x\\)-axeln där \\( x=5 \\). Bestäm \\( b \\).", solution: "Svar: \\( b=-50 \\)"},
 ] },
 { groupId: "Bestäm konstant som ger given area på triangel", area: "Funktioner", subArea: "f(x) algebraiskt", courses: ["Ma1a", "Ma1b", "Ma1c"], difficulty: 2, versions: [
-{ id: 902, versionLabel: "A", question: "Funktionen \\( f(x)=-2x+m \\) bildar tillsammans med x-axeln och y-axeln en rätvinklig triangel. Bestäm \\( m \\) så att triangelns area blir 36 a.e.", solution: "Svar: \\( m=12 \\)"},
+{ id: 902, versionLabel: "A", question: "Funktionen \\( f(x)=-2x+m \\) bildar tillsammans med x-axeln och y-axeln en rätvinklig triangel i första kvadranten. Bestäm \\( m \\) så att triangelns area blir 36 a.e.", solution: "Svar: \\( m=12 \\)"},
 ] },
 { groupId: "Uttryck med funktioner - svåra förenklingar", area: "Funktioner", subArea: "f(x) algebraiskt", courses: ["Ma1a", "Ma1b", "Ma1c"], difficulty: 3, versions: [
 { id: 903, versionLabel: "A", question: "Funktionen \\( f(x)=5x+12 \\) är given. Skriv ett förenklat uttryck för \\( f(a+1)-f(2a).\\)", solution: "Svar: \\(-5a+5\\)"},
@@ -1626,7 +1626,7 @@ solution: "Svar: Det behöver kosta 64kr i månaden."
 ] },
 { groupId: "Beräkn f(a) i exponentialfunktion", area: "Funktioner", subArea: "Exponentialfunktioner", courses: ["Ma1a", "Ma1b", "Ma1c", "Ma2a", "Ma2b", "Ma2c"], difficulty: 1, versions: [
 { id: 1060, versionLabel: "A", question: "Värdet på en bil kan beskrivas med funktionen \\( f(x)=30000 \\cdot 0,91^x \\) där \\(x\\) är antal år efter att man köpt den. Beräkna \\(f(10)\\) och tolka ditt resultat.", solution: "Svar: \\(f(10)=11682\\) vilket betyder att bilen är värd 11 682 efter 10 år." },
-{ id: 1061, versionLabel: "B", question: "Antalet bakterier i en odling kan beskrivas med funktionen \\( f(x)=50000 \\cdot 1,08^x \\) där \\(x\\) är antal timmar efter att odlingen startades. Beräkna \\(f(10)\\) och tolka ditt resultat.", solution: "Svar: \\(f(6)=79344\\) vilket betyder att det finns cirka 79 344 bakterier efter 6 timmar." },
+{ id: 1061, versionLabel: "B", question: "Antalet bakterier i en odling kan beskrivas med funktionen \\( f(x)=50000 \\cdot 1,08^x \\) där \\(x\\) är antal timmar efter att odlingen startades. Beräkna \\(f(6)\\) och tolka ditt resultat.", solution: "Svar: \\(f(6)=79344\\) vilket betyder att det finns cirka 79 344 bakterier efter 6 timmar." },
 { id: 1062, versionLabel: "C", question: "Befolkningen i en stad kan beskrivas med funktionen \\( g(x)=12000 \\cdot 0,97^x \\) där \\(x\\) är antal år efter 2020. Beräkna \\(g(10)\\) och tolka ditt resultat.", solution: "Svar: \\(g(10)=8867\\) vilket betyder att det bor cirka 8 867 personer i staden år 2030." },
 ] },
 { groupId: "Skriv exponentialfunktion, nya värdet givet, tabell", area: "Funktioner", subArea: "Exponentialfunktioner", courses: ["Ma1a", "Ma1b", "Ma1c", "Ma2a", "Ma2b", "Ma2c"], calculator: true, difficulty: 1, versions: [
@@ -1675,7 +1675,7 @@ solution: "Svar: Det behöver kosta 64kr i månaden."
 ] },
 { groupId: "Flera steg - en specifik gren", area: "Sannolikhet", subArea: "Sannolikhet i flera steg", courses: ["Ma1a", "Ma1b", "Ma1c"], difficulty: 1, calculator: true, versions: [
 { id: 1091, versionLabel: "A", question: "Du har en godispåse med 10 fruktnappar och 5 colanappar. Du tar en godis, äter upp den och tar sedan en till. Vad är sannolikheten att den första godisen är en fruktnapp och den andra är en colanapp? Svara i enklaste bråkform.", solution: "Svar: \\( \\frac{5}{21} \\)." },
-{ id: 1092, versionLabel: "B", question: "Du hittar en godispåse med 5 chokladbitar och 3 lakritsbitar. Du tar en godis, tittar på den och lägger ned den innan du därefter tar en till. Vad är sannolikheten att den första godisen var en lakrits och den andra en choklad? Svara i procentform med en decimal.", solution: "Svar: 37,5%." },
+{ id: 1092, versionLabel: "B", question: "Du hittar en godispåse med 5 chokladbitar och 3 lakritsbitar. Du tar en godis, tittar på den och lägger ned den innan du därefter tar en till. Vad är sannolikheten att den första godisen var en lakrits och den andra en choklad? Svara i procentform med en decimal.", solution: "Svar: 23,4%." },
 ] },
 { groupId: "Flera steg - två grenar", area: "Sannolikhet", subArea: "Sannolikhet i flera steg", courses: ["Ma1a", "Ma1b", "Ma1c"], difficulty: 2, calculator: true, versions: [
 { id: 1093, versionLabel: "A", question: "I en godispåse finns 12 hallonbåtar och 4 lakritsbåtar. Du plockar upp två bitar slumpmässigt med återläggning. Vad är sannolikheten att godisbitarna har olika smak? Rita ett träddiagram och svara i procentform.", solution: "Svar: 37,5%." },
@@ -1834,7 +1834,7 @@ subArea: "Komplementhändelse",
 courses: ["Ma1a", "Ma1b", "Ma1c"],
 question: "Du kastar en sexsidig tärning 8 gånger. Vad är sannolikheten att du får minst två sexor? Svara i procentform.",
 difficulty: 3,
-solution: "Svar: 30%.",
+solution: "Svar: ca 39,5%.",
 calculator: true
 },
 {
@@ -1986,7 +1986,7 @@ calculator: true
 { id: 1165, versionLabel: "C", question: "År 2010 var snittpriset för 1kg bananer 17,50 kr. Vad vad snittpriset år 2020 om priserna följde indextabellen nedan?\n{table\nÅr | Index\n2000 | 100\n2010 | 122,5\n2020 | 146,3\n}", solution: "Svar: 20,9 kr" }
 ]  },
 { groupId: "Index - linjediagram", area: "Statistik / Ekonomi", subArea: "Index", courses: ["Ma1a", "Ma1b", "Ma1c"], difficulty: 1, calculator: true, versions: [
-{ id: 1166, versionLabel: "A", question: "Nedan ser du en KPI-tabell.<br>a) Vilket är basåret? <br>b) Med hur många procent har KPI ökat från 2022 till 2025?", img: "bilder/Indexkurvor/kpi_diagram_1.jpg", solution: "a) 2023<br>b) 22,2%" },
+{ id: 1166, versionLabel: "A", question: "Nedan ser du en KPI-tabell.<br>a) Vilket är basåret? <br>b) Med hur många procent har KPI ökat från 2022 till 2025?", img: "bilder/Indexkurvor/kpi_diagram_1.jpg", solution: "a) 2023<br>b) 13,6%" },
 { id: 1167, versionLabel: "B", question: "Nedan ser du en KPI-tabell.<br>a) Vilket är basåret? <br>b) Med hur många procent har KPI ökat från 1990 till 1995?", img: "bilder/Indexkurvor/kpi_diagram_2.jpg", solution: "a) 2005<br>b) 18,75%" },
 { id: 1168, versionLabel: "C", question: "Nedan ser du en KPI-tabell.<br>a) Vilket är basåret? <br>b) Med hur många procent har KPI ökat från 2000 till 2030?", img: "bilder/Indexkurvor/kpi_diagram_3.jpg", solution: "a) 2010<br>b) 100%" },
 { id: 1169, versionLabel: "D", question: "Nedan ser du en KPI-tabell.<br>a) Vilket är basåret? <br>b) Med hur många procent har KPI ökat från 2015 till 2018?", img: "bilder/Indexkurvor/kpi_diagram_4.jpg", solution: "a) 2020<br>b) 33,3%" },
@@ -1994,7 +1994,7 @@ calculator: true
 { groupId: "Index - bestäm proc. förändring", area: "Statistik / Ekonomi", subArea: "Index", courses: ["Ma1a", "Ma1b", "Ma1c"], difficulty: 1, calculator: true, versions: [
 { id: 1170, versionLabel: "A", question: "Utgå från indextabellen nedan.<br>a) Vilket är basåret?<br>b) Hur stor var den procentuella förändringen av KPI från år 1990 till 1992? Svara med en decimal.\n{table\nÅr | KPI\n1990 | 92,1\n1991 | 100\n1992 | 105,6\n}", solution: "a) år 1991<br>b) 14,7%", },
 { id: 1171, versionLabel: "B", question: "Utgå från indextabellen nedan.<br>a) Vilket är basåret?<br>b) Hur stor var den procentuella förändringen av KPI från år 2000 till 2010? Svara med en decimal.\n{table\nÅr | KPI\n1995 | 100\n2000 | 113,0\n2005 | 120,0\n2010 | 131,1\n}", solution: "a) år 1995<br>b) 16%", },
-{ id: 1172, versionLabel: "C", question: "Utgå från indextabellen nedan.<br>a) Vilket är basåret?<br>b) Hur stor var den procentuella förändringen av KPI från år 1990 till 2002? Svara med en decimal.\n{table\nÅr | KPI\n1990 | 93,3\n1994 | 102,0\n1998 | 100,0\n2002 | 120,5\n}", solution: "a) år 1998<br>b) 29%", },
+{ id: 1172, versionLabel: "C", question: "Utgå från indextabellen nedan.<br>a) Vilket är basåret?<br>b) Hur stor var den procentuella förändringen av KPI från år 1990 till 2002? Svara med en decimal.\n{table\nÅr | KPI\n1990 | 93,3\n1994 | 102,0\n1998 | 100,0\n2002 | 120,5\n}", solution: "a) år 1998<br>b) 29,2%", },
 ]  },
 {
 id: 1173,
@@ -2051,7 +2051,7 @@ solution: "a) B<br>b) B"
 { id: 1196, versionLabel: "A", question: "Lös ekvationen: \\( x^2+15x=0 \\) med nollproduktsmetoden.", solution: "\\(x^2+15x=0\\)<br>\\(x(x+15)=0\\)<br>Svar:\\( x_1=0 \\) och \\( x_2=-15 \\)" },
 { id: 1197, versionLabel: "B", question: "Lös ekvationen: \\( 4x^2-12x=0 \\) med nollproduktsmetoden.", solution: "\\(4x^2-12x=0\\)<br>\\(4x(x-3)=0\\)<br>Svar:\\( x_1=0 \\) och \\( x_2=3 \\)" },
 { id: 1198, versionLabel: "C", question: "Lös ekvationen: \\( x^2-5x=0.\\)", solution: "Svar:\\( x_1=0 \\) och \\( x_2=5 \\)" },
-{ id: 1199, versionLabel: "D", question: "Lös ekvationen: \\( 3x+6x^2=0.\\)", question: "Lös ekvationen: \\( 3x+6x^2=0 \\)", },
+{ id: 1199, versionLabel: "D", question: "Lös ekvationen: \\( 3x+6x^2=0.\\)", solution: "\\(x_1=0 \\) och \\( x_2=-\\frac{1}{2} \\)", exp: "Faktorisera och använd nollproduktsmetoden<br>\\(x(3+6x)=0\\)" },
 ]  },
 { groupId: "pq utan justering", area: "Andragradare", subArea: "pq-formeln", courses: ["Ma2a", "Ma2b", "Ma2c"], difficulty: 1, versions: [
 { id: 1200, versionLabel: "A", question: "Lös ekvationen: \\( x^2-6x+5=0.\\)", solution: "\\( x_1=1 \\) och \\( x_2=5 \\)" },
@@ -2078,7 +2078,7 @@ solution: "a) B<br>b) B"
 ] },
 { groupId: "pq med kvadrering/konjugat", area: "Andragradare", subArea: "pq-formeln", courses: ["Ma2a", "Ma2b", "Ma2c"], difficulty: 2, versions: [
 { id: 1217, versionLabel: "A", question: "Lös ekvationen: \\( (x+1)^2=x+1 \\).", solution: "\\( x_1=-1\\) och \\( x_2=0 \\)" },
-{ id: 1218, versionLabel: "B", question: "Lös ekvationen: \\( (x-2)^2=3(x+4) \\).", solution: "\\( x_1=-1\\) och \\( x_2=0 \\)" },
+{ id: 1218, versionLabel: "B", question: "Lös ekvationen: \\( (x-2)^2=3(x+4) \\).", solution: "\\( x_1=-1\\) och \\( x_2=8 \\)" },
 { id: 1219, versionLabel: "C", question: "Lös ekvationen: \\( (2x-1)^2+4x=x+1 \\).", solution: "\\( x_1=0\\) och \\( x_2=0,25 \\)", calculator: true },
 { id: 1220, versionLabel: "D", question: "Lös ekvationen: \\( (x+3)^2+x+7=2(x+1)(x-1) \\).", solution: "\\( x_1=-2\\) och \\( x_2=9 \\)" },
 ] },
@@ -2091,7 +2091,7 @@ solution: "a) B<br>b) B"
 ] },
 { groupId: "Geometrisk problemlösning med pq", area: "Andragradare", subArea: "pq-formeln", courses: ["Ma2a", "Ma2b", "Ma2c"], difficulty: 2, calculator: true, versions: [
 { id: 1226, versionLabel: "A", question: "En triangel har arean 142,5 cm². Höjden är 4 cm kortare än basen. Bestäm triangelns bas och höjd.", solution: "Lös ekvationen \\(\\frac{x(x-4)}{2}=142,5\\) (med pq eller kvadratkomplettering).<br>Svar: basen = 19 cm, höjden = 15 cm." },
-{ id: 1227, versionLabel: "B", question: "En rektangel vars bredd är 1,5 cm längre än dess höjd har arean 175 cm².  Bestäm rektangelns breddoch höjd.", solution: "Lös ekvationen \\(x(x-1)=175\\) (med pq eller kvadratkomplettering).<br>Svar: bredd = 12,5 cm, höjd = 14 cm." },
+{ id: 1227, versionLabel: "B", question: "En rektangel vars bredd är 1,5 cm längre än dess höjd har arean 175 cm².  Bestäm rektangelns breddoch höjd.", solution: "Lös ekvationen \\(x(x-1)=175\\) (med pq eller kvadratkomplettering).<br>Svar: bredd = 14 cm, höjd = 12,5 cm." },
 ] },
 {
 id: 1228,
@@ -2151,9 +2151,9 @@ solution: "(1 ; 4,5)"
 ] },
 { groupId: "Bestäm a utifrån sym.linje", area: "Andragradare", subArea: "Nollställe / symmetrilinje", courses: ["Ma2a", "Ma2b", "Ma2c"], difficulty: 1, versions: [
 { id: 1237, versionLabel: "A", question: "Andragradsfunktionen \\( f(x)=(x+a)(x-8) \\) har symmetrilinjen \\( x=10 \\). Bestäm \\( a \\).", solution: "\\( a=-12 \\)." },
-{ id: 1238, versionLabel: "B", question: "Andragradsfunktionen \\( f(x)=2(x+1)(x+b) \\) har symmetrilinjen \\( x=2 \\). Bestäm \\( b \\).", solution: "\\( b=5 \\)." },
+{ id: 1238, versionLabel: "B", question: "Andragradsfunktionen \\( f(x)=2(x+1)(x+b) \\) har symmetrilinjen \\( x=2 \\). Bestäm \\( b \\).", solution: "\\( b=-5 \\)." },
 { id: 1239, versionLabel: "C", question: "Andragradsfunktionen \\( f(x)=(x+a)(x-6) \\) har symmetrilinjen \\( x=1 \\). Bestäm \\( a \\).", solution: "\\( a=4 \\)." },
-{ id: 1240, versionLabel: "D", question: "Andragradsfunktionen \\( f(x)=3(x-2)(x+b) \\) har symmetrilinjen \\( x=-1 \\). Bestäm \\( b \\).", solution: "\\( b=-4 \\)." },
+{ id: 1240, versionLabel: "D", question: "Andragradsfunktionen \\( f(x)=3(x-2)(x+b) \\) har symmetrilinjen \\( x=-1 \\). Bestäm \\( b \\).", solution: "\\( b=4 \\)." },
 ] },
 { groupId: "Ange funktion utifrån symmetrilinje", area: "Andragradare", subArea: "Nollställe / symmetrilinje", courses: ["Ma2a", "Ma2b", "Ma2c"], difficulty: 1, versions: [
 { id: 1241, versionLabel: "A", question: "Ange en andragradsfunktion med symmetrilinjen \\( x=15,5 \\).", solution: "T.ex. \\( f(x)=(x-15)(x-16) \\) eller \\( f(x)=(x-14)(x-17).\\)" },
@@ -2196,7 +2196,7 @@ solution: "(1 ; 4,5)"
 { id: 1264, versionLabel: "A", question: "Adam kastar en boll som landar på marken 10 meter bort. Bollens bana i luften (från hans hand tills att den landar på marken) kan beskrivas med funktionen \\( f(x)= -0,2x^2+1,8x+2 \\)<br>a) Hur högt över marken är bollen när den lämnar hans hand?<br>Hur högt över marken når bollen som högst under dess färd?", solution: "a) 2 meter<br>b) 6,05 meter"},
 ] },
 { groupId: "Maximera arean av rektangel under rät linje", area: "Andragradare", subArea: "Problemlösning", courses: ["Ma2a", "Ma2b", "Ma2c"], difficulty: 2, versions: [
-{ id: 1265, versionLabel: "A", question: "Punkten \\(A\\) ligger på linjen \\(f(x)=3-2x\\). Bestäm största möjliga area för en rektangel som ligger på korrdinataxlarna med ett hörn i punkten \\(A\\) (som på bilden).", img: "bilder/IMG_8001.svg", solution: "\\(A=\\frac{3}{8}=0.375\\) a.e."},
+{ id: 1265, versionLabel: "A", question: "Punkten \\(A\\) ligger på linjen \\(f(x)=3-2x\\). Bestäm största möjliga area för en rektangel som ligger på korrdinataxlarna med ett hörn i punkten \\(A\\) (som på bilden).", img: "bilder/IMG_8001.svg", solution: "\\(A=\\frac{9}{8}=1.125\\) a.e."},
 { id: 1266, versionLabel: "B", question: "Punkten \\(A\\) ligger på linjen \\(f(x)=2-2x\\). Bestäm största möjliga area för en rektangel som ligger på korrdinataxlarna med ett hörn i punkten \\(A\\) (som på bilden).", img: "bilder/IMG_8002.svg", solution: "\\(A=\\frac{1}{2}=0.5\\) a.e."},
 ] },
 { groupId: "Lös systemet grafiskt", area: "Ekvationssystem", subArea: "Lös grafiskt", courses: ["Ma2a", "Ma2b", "Ma2c"], difficulty: 1, versions: [
@@ -2305,7 +2305,7 @@ solution: "(1 ; 4,5)"
 ] },
 { groupId: "Logaritmer + pq-formel", area: "Logaritmer", subArea: "Logaritmer grund", courses: ["Ma2b", "Ma2c"], difficulty: 2, calculator: true, versions: [
 { id: 1337, versionLabel: "A", question: "Lös ekvationen: \\( \\lg(x^2-15x)=2 \\).", solution: "\\(x_1=20\\) och \\(x_2=-5\\)"},
-{ id: 1338, versionLabel: "B", question: "Lös ekvationen: \\( \\lg(x^2+375x)=3 \\).", solution: "\\(x_1=25\\) och \\(x_2=-400\\)"},
+{ id: 1338, versionLabel: "B", question: "Lös ekvationen: \\( \\lg(x^2+375x)=4 \\).", solution: "\\(x_1=25\\) och \\(x_2=-400\\)"},
 ] },
 { groupId: "Textuppgift med logaritmer", area: "Logaritmer", subArea: "Logaritmer grund", courses: ["Ma2b", "Ma2c"], difficulty: 1, calculator: true, versions: [
 { id: 1339, versionLabel: "A", question: "En mobiltelefon köptes för 9 000 kr. Dess värde minskar med 12 % varje år. Efter hur lång tid är värdet 4 500 kr?", solution: "Efter ca 5,4 år."},
@@ -2331,7 +2331,7 @@ solution: "(1 ; 4,5)"
 ] },
 { groupId: "Längdenheter", area: "Geometri", subArea: "Enheter", courses: ["Ma1a"], difficulty: 1, versions: [
 { id: 1353, versionLabel: "A", question: "Skriv rätt tal på raden:<br>a) 5 m = __________ cm<br>b) 12 mm = __________ cm", solution: "a) 500<br>b) 1,2"},
-{ id: 1354, versionLabel: "B", question: "Skriv rätt tal på raden:<br>a) 10 dm = __________ cm<br>b) 0,5 m = __________ cm", solution: "a) 100<br>b) 40"},
+{ id: 1354, versionLabel: "B", question: "Skriv rätt tal på raden:<br>a) 10 dm = __________ cm<br>b) 0,5 m = __________ cm", solution: "a) 100<br>b) 50"},
 { id: 1355, versionLabel: "C", question: "Skriv rätt tal på raden:<br>a) 17 dm = __________ m<br>b) 6 km = __________ m", solution: "a) 1,7<br>b) 6000"},
 { id: 1356, versionLabel: "D", question: "Skriv rätt tal på raden:<br>a) 25 cm = __________ mm<br>b) 19 mil = __________ km", solution: "a) 250<br>b) 190"},
 ] },
@@ -2351,7 +2351,7 @@ solution: "(1 ; 4,5)"
 ] },
 { groupId: "Bestäm motstående vinkel och medelpunktsvinkel", area: "Geometri", subArea: "Randvinkelsatsen", courses: ["Ma2a", "Ma2b", "Ma2c"], calculator: true, difficulty: 1, versions: [
 { id: 1365, versionLabel: "A", question: "M är medelpunkt i cirkeln. Bestäm vinklarna u och v.", img: "bilder/Randvinkelsatsen/IMG_1020.png", solution: "\\( u=152^{\\circ} \\) och \\( v=76^{\\circ} \\)"},
-{ id: 1366, versionLabel: "B", question: "M är medelpunkt i cirkeln. Bestäm vinklarna u och v.", img: "bilder/Randvinkelsatsen/IMG_1021.png", solution: "\\( u=132^{\\circ} \\) och \\( w=66^{\\circ} \\)"},
+{ id: 1366, versionLabel: "B", question: "M är medelpunkt i cirkeln. Bestäm vinklarna u och v.", img: "bilder/Randvinkelsatsen/IMG_1021.png", solution: "\\( u=132^{\\circ} \\) och \\( v=66^{\\circ} \\)"},
 { id: 1367, versionLabel: "C", question: "M är medelpunkt i cirkeln. Bestäm vinklarna u och w.", img: "bilder/Randvinkelsatsen/IMG_1022.png", solution: "\\( u=132^{\\circ} \\) och \\( w=114^{\\circ} \\)"},
 ] },
 { groupId: "Bestäm vinklar i cirkel", area: "Geometri", subArea: "Randvinkelsatsen", courses: ["Ma2a", "Ma2b", "Ma2c"], calculator: true, difficulty: 2, versions: [
@@ -2446,7 +2446,7 @@ solution: "\\( v=v_1=28^{\\circ} \\)."
 { id: 1380, versionLabel: "A", question: "Bestäm sträckan \\( x \\). Svara med en decimals noggranhet.", img: "bilder/IMG_4001.jpg", solution: "\\( x=10,0 \\) l.e."},
 { id: 1381, versionLabel: "B", question: "Bestäm sträckan \\( x \\). Svara med en decimals noggranhet.", img: "bilder/IMG_4002.jpg", solution: "\\( x=10,7 \\) l.e."},
 { id: 1382, versionLabel: "C", question: "Bestäm sträckan \\( x \\). Svara med en decimals noggranhet.", img: "bilder/IMG_4003.jpg", solution: "\\( x=6,2 \\) l.e."},
-{ id: 1383, versionLabel: "D", question: "Bestäm sträckan \\( x \\). Svara med en decimals noggranhet.", img: "bilder/IMG_4020.jpg", solution: "\\( x=7,9 \\) l.e."},
+{ id: 1383, versionLabel: "D", question: "Bestäm sträckan \\( x \\). Svara med en decimals noggranhet.", img: "bilder/IMG_4020.jpg", solution: "\\( x=7,8 \\) l.e."},
 ] },
 {
 id: 1384,
@@ -2470,7 +2470,7 @@ solution: "\\( x=18,6 \\) l.e."
 { id: 1388, versionLabel: "B", question: "Bestäm omkretsen för denna rätvinkliga triangel.", img: "bilder/Pythagoras_och_likformighet/IMG_2016.jpg", solution: "Omkretsen är ca 36,96 l.e."},
 ] },
 { groupId: "Likformighet grundläggande", area: "Geometri", subArea: "Likformighet / Pythagoras", courses: ["Ma2a", "Ma2b", "Ma2c"], calculator: true, difficulty: 1, versions: [
-{ id: 1389, versionLabel: "A", question: "Figurerna är likformiga. Bestäm sträckan x.", img: "bilder/Pythagoras_och_likformighet/IMG_2010.jpg", solution: "x = 28,8 l.e."},
+{ id: 1389, versionLabel: "A", question: "Figurerna är likformiga. Bestäm sträckan x.", img: "bilder/Pythagoras_och_likformighet/IMG_2010.jpg", solution: "x = 23,4 l.e."},
 { id: 1390, versionLabel: "B", question: "Figurerna är likformiga. Bestäm sträckan x. Svara med en decimal.", img: "bilder/Pythagoras_och_likformighet/IMG_2011.jpg", solution: "x = 14,5 l.e."},
 { id: 1391, versionLabel: "C", question: "Figurerna är likformiga. Bestäm sträckorna a och b. Svara med en decimal.", img: "bilder/Pythagoras_och_likformighet/IMG_2012.jpg", solution: "a = 18,4 l.e. och b = 14,4 l.e."},
 ] },
@@ -2540,7 +2540,7 @@ question: "Bilden visar två rätvinkliga trianglar. Sträckorna BC = 40 cm, CE 
 img: "bilder/IMG_2003.jpg",
 difficulty: 2,
 calculator: true,
-solution: "AE = 61,48 cm"
+solution: "AD = 61,48 cm"
 },
 {
 id: 1400,
@@ -2656,7 +2656,7 @@ question: "Sträcka a är lika lång som sträcka b. Punkten P har y-koordinaten
 calculator: true,
 img: "bilder/Avstånd_mittpunkt/IMG_5001.jpg",
 difficulty: 1,
-solution: "Svar: P=(1,5 ; 8,77)."
+solution: "Svar: P=(8,77 ; 1,5)."
 },
 {
 id: 1415,
@@ -2795,7 +2795,7 @@ question: "Sträcka a är lika lång som sträcka b. Punkten P har y-koordinaten
 calculator: true,
 img: "bilder/Avstånd_mittpunkt/IMG_5001.jpg",
 difficulty: 1,
-solution: "Svar: P=(1,5 ; 8,77)."
+solution: "Svar: P=(8,77 ; 1,5)."
 },
 {
 id: 1429,

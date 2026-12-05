@@ -966,7 +966,7 @@ function buildTasksHTML(tasksList, settings, type) {
     let tempHtml = `<div class="pdf-wrapper ${layout === 'two' ? 'two-col' : ''}" style="${wrapperStyle}">`;
 
     tasksList.forEach((task, index) => {
-        const calcIconPdf = task.calculator ? '<span style="font-size: 10px; margin-right: 4px;">📱</span>' : '';
+        const calcIconPdf = task.calculator ? '<span style="font-size: .9em; margin-right: 4px;">📱</span>' : '';
         let content = (type === 'solution') ? task.solution : (task.question || task.example);
         content = parseContent(content, task.id);
         let imgTag = "";
@@ -979,7 +979,7 @@ function buildTasksHTML(tasksList, settings, type) {
         // Hantering av exempel: Ram, ingen siffra
         const isExample = !!task.example;
         const taskItemStyle = `
-            font-size:10pt; 
+            font-size:${settings.fontSize || 10}pt; 
             break-inside:avoid; 
             padding-bottom:${spacing}px; 
             width:100%;
@@ -1065,7 +1065,7 @@ function renderDocument(
             task.calculator
                 ? `
                     <span style="
-                        font-size:10px;
+                        font-size:.9em;
                         margin-right:4px;
                     ">
                         📱
@@ -1096,7 +1096,7 @@ function renderDocument(
 
         // Styling för exempel
         const taskItemStyle = `
-            font-size:10pt;
+            font-size:${settings.fontSize || 10}pt;
             break-inside:avoid;
             padding-bottom:${settings.spacing}px;
             width:100%;
@@ -1243,7 +1243,7 @@ function createRenderContainer(settings) {
     container.style.width = "210mm";
     container.style.boxSizing = "border-box";
     container.style.fontFamily = '"Computer Modern Serif", serif';
-    container.style.fontSize = "10pt";
+    container.style.fontSize = `${settings.fontSize || 10}pt`;
     container.style.background = "white";
     container.style.padding = "20mm 15mm";
     container.style.color = "#000";
@@ -1292,21 +1292,36 @@ async function buildPaginatedDocument(tasksList, settings, type = 'question') {
     const otherPageUsablePx = otherPageUsableMm * pxPerMm;
 
     // Definiera layout-stilen
+    const compactLayout = type === "question" && settings.compact;
     const wrapperStyle = type === "solution"
         ? `display: block; column-count: 2; column-gap: 16px; column-fill: balance;`
+        : compactLayout
+        ? `display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; align-content: start; align-items: start;`
         : settings.layout === "two"
         ? `display: grid; grid-template-columns: 1fr 1fr; gap: 0px 20px; align-content: start;`
         : `display: flex; flex-direction: column; gap: 0px;`;
-    
-    let currentPage = document.createElement("div");
-    currentPage.className = "pdf-page";
-    
-    currentPage.innerHTML = `<div class="preview-title">${settings.title}</div>
-        <div class="pdf-wrapper" style="${wrapperStyle}"></div>`;
 
-    container.appendChild(currentPage);
+    function createPage(includeTitle) {
+        const page = document.createElement("div");
+        page.className = "pdf-page";
+        page.style.fontSize = `${settings.fontSize || 10}pt`;
+        page.innerHTML = `${includeTitle
+            ? `<div class="preview-title" style="font-size:${(settings.fontSize || 10) * 1.5}pt;">${settings.title}</div>`
+            : ""}
+            <div class="pdf-wrapper" style="${wrapperStyle}"></div>`;
 
+        const pageWrapper = page.querySelector(".pdf-wrapper");
+        if (compactLayout) {
+            const columnStyle = `display:flex; flex-direction:column; row-gap:${Math.min(settings.spacing, 20)}px; min-width:0;`;
+            pageWrapper.innerHTML = `<div class="pdf-column" style="${columnStyle}"></div><div class="pdf-column" style="${columnStyle}"></div>`;
+        }
+        container.appendChild(page);
+        return page;
+    }
+
+    let currentPage = createPage(true);
     let wrapper = currentPage.querySelector(".pdf-wrapper");
+    let columns = compactLayout ? Array.from(wrapper.children) : [];
 
     let questionCounter = 0;
 
@@ -1360,8 +1375,10 @@ async function buildPaginatedDocument(tasksList, settings, type = 'question') {
         taskElement.className = "task-item";
         if (isCustomText) taskElement.classList.add('custom-text-task');
 
+        const taskSpacing = compactLayout
+            ? Math.min(settings.spacing, 20)
+            : settings.spacing;
         let styleCss = `
-            font-size:10pt;
             break-inside:avoid;
             width:100%;
         `;
@@ -1374,11 +1391,11 @@ async function buildPaginatedDocument(tasksList, settings, type = 'question') {
                 border: 2px solid #000;
                 box-sizing: border-box;
                 padding: 10px; 
-                margin-bottom: 15px; 
+                margin-bottom: ${compactLayout ? 0 : 15}px; 
                 grid-column: 1 / -1; /* Tvinga fullbredd */
             `;
         } else {
-            styleCss += `margin-bottom: ${settings.spacing}px;`;
+            styleCss += `margin-bottom: ${compactLayout ? 0 : taskSpacing}px;`;
         }
 
         styleCss += 'position: relative;';
@@ -1387,7 +1404,7 @@ async function buildPaginatedDocument(tasksList, settings, type = 'question') {
         taskElement.setAttribute('draggable', 'true');
         taskElement.dataset.taskId = task.id;
 
-        const calcIconPdf = (!isCustomText && task.calculator) ? '<span style="font-size:11pt; margin-right:4px;">📱</span>' : '';
+        const calcIconPdf = (!isCustomText && task.calculator) ? '<span style="font-size:.9em; margin-right:4px;">📱</span>' : '';
 
         let labelHtml = "";
         if (isCustomText) {
@@ -1414,7 +1431,7 @@ async function buildPaginatedDocument(tasksList, settings, type = 'question') {
                         class="custom-text-preview"
                         data-custom-text-id="${task.id}"
                         spellcheck="false"
-                        style="width:100%; box-sizing:border-box; white-space:pre-wrap; outline:none; border:none; padding:4px 0 0 0; background:transparent; font-family:inherit; font-size:10pt; line-height:1.5;"
+                        style="width:100%; box-sizing:border-box; white-space:pre-wrap; outline:none; border:none; padding:4px 0 0 0; background:transparent; font-family:inherit; font-size:inherit; line-height:1.5;"
                         oninput="window.updateCustomTextContent(${task.id}, this.innerText, false)"
                         onblur="window.updateCustomTextContent(${task.id}, this.innerText, true)"
                         onmousedown="event.stopPropagation();"
@@ -1442,7 +1459,15 @@ async function buildPaginatedDocument(tasksList, settings, type = 'question') {
             </div>
         `;
 
-        wrapper.appendChild(taskElement);
+        let targetColumn = null;
+        if (compactLayout) {
+            targetColumn = columns.reduce((shortest, column) =>
+                column.offsetHeight < shortest.offsetHeight ? column : shortest
+            , columns[0]);
+            targetColumn.appendChild(taskElement);
+        } else {
+            wrapper.appendChild(taskElement);
+        }
         
         // ... Resten av koden (MathJax och paginering) är oförändrad ...
         
@@ -1466,14 +1491,21 @@ async function buildPaginatedDocument(tasksList, settings, type = 'question') {
             const isFirstTaskOnPage = currentPage.querySelectorAll('.task-item').length === 1;
         
             if (!isFirstTaskOnPage) {
-                wrapper.removeChild(taskElement);
+                if (targetColumn) {
+                    targetColumn.removeChild(taskElement);
+                } else {
+                    wrapper.removeChild(taskElement);
+                }
         
-                currentPage = document.createElement("div");
-                currentPage.className = "pdf-page";
-                currentPage.innerHTML = `<div class="pdf-wrapper" style="${wrapperStyle}"></div>`;
-                container.appendChild(currentPage);
+                currentPage = createPage(false);
                 wrapper = currentPage.querySelector(".pdf-wrapper");
-                wrapper.appendChild(taskElement);
+                columns = compactLayout ? Array.from(wrapper.children) : [];
+                if (compactLayout) {
+                    targetColumn = columns[0];
+                    targetColumn.appendChild(taskElement);
+                } else {
+                    wrapper.appendChild(taskElement);
+                }
         
                 if (window.MathJax) {
                     try {
@@ -1601,6 +1633,12 @@ async function updatePreview() {
         imgSize:
             parseInt(document.getElementById('imgSizeSlider')?.value || 100),
 
+        fontSize:
+            parseInt(document.getElementById('pdfFontSize')?.value || 10),
+
+        compact:
+            document.getElementById('compactMode')?.checked || false,
+
         layout:
             document.querySelector('input[name="layout"]:checked')?.value || "one"
     };
@@ -1630,6 +1668,7 @@ async function updatePreview() {
     pages.forEach(page => {
         const previewPage = document.createElement("div");
         previewPage.className = "a4-page-preview";
+        previewPage.style.fontSize = `${settings.fontSize}pt`;
         previewPage.innerHTML = page.innerHTML;
         scaleWrapper.appendChild(previewPage);
     });
@@ -1950,6 +1989,8 @@ async function generatePDF() {
             title: "Facit",
             spacing: 10,
             imgSize: parseInt(document.getElementById('imgSizeSlider')?.value || 100),
+            fontSize: parseInt(document.getElementById('pdfFontSize')?.value || 10),
+            compact: document.getElementById('compactMode')?.checked || false,
             layout: document.querySelector('input[name="layout"]:checked')?.value || "one"
         };
 
@@ -1965,6 +2006,7 @@ async function generatePDF() {
             if (!isPageEmpty(solPage)) {
                 const div = document.createElement("div");
                 div.className = "a4-page-preview";
+                div.style.fontSize = `${settings.fontSize}pt`;
                 div.innerHTML = solPage.innerHTML;
                 printRoot.appendChild(div);
             }
@@ -1999,6 +2041,8 @@ async function appendSolutionsToPDF(doc, scale) {
         title: "Facit",
         spacing: 10,
         imgSize: parseInt(document.getElementById('imgSizeSlider')?.value || 100),
+        fontSize: parseInt(document.getElementById('pdfFontSize')?.value || 10),
+        compact: document.getElementById('compactMode')?.checked || false,
         layout: document.querySelector('input[name="layout"]:checked')?.value || "one"
     };
 
@@ -2018,6 +2062,7 @@ async function appendSolutionsToPDF(doc, scale) {
     pages.forEach(page => {
         const div = document.createElement("div");
         div.className = "a4-page-preview";
+        div.style.fontSize = `${settings.fontSize}pt`;
         div.innerHTML = page.innerHTML;
         document.body.appendChild(div);
         tempPreviews.push(div);
@@ -2068,6 +2113,16 @@ if (slider) {
 const titleInput = document.getElementById('pdfTitle');
 if (titleInput) {
     titleInput.addEventListener('input', updatePreview);
+}
+
+const pdfFontSize = document.getElementById('pdfFontSize');
+if (pdfFontSize) {
+    pdfFontSize.addEventListener('change', updatePreview);
+}
+
+const compactMode = document.getElementById('compactMode');
+if (compactMode) {
+    compactMode.addEventListener('change', updatePreview);
 }
 
 // Layout
