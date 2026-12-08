@@ -1057,7 +1057,7 @@ solution: "Svar: 2"
 { id: 754, versionLabel: "D", question: "Lös ekvationen \\( x^7=125 \\) och svara med två decimalers noggrannhet.", solution: "Svar: \\( x \\approx 1,99 \\)." },
 { id: 755, versionLabel: "E", question: "Lös ekvationen \\( x^4=50 \\) och svara med två decimalers noggrannhet.", solution: "Svar: \\( x_1 \\approx 2,66 \\) och \\( x_2 \\approx -2,66 \\)." },
 { id: 756, versionLabel: "F", question: "Lös ekvationen \\( x^3=72 \\) och svara med två decimalers noggrannhet.", solution: "Svar: \\( x \\approx 4,16 \\)." },
-{ id: 757, versionLabel: "G", question: "Lös ekvationen \\( x^10=6 \\) och svara med en decimals noggrannhet.", solution: "Svar: \\( x_1 \\approx 1,2 \\) och \\( x_2 \\approx -1,2 \\)." },
+{ id: 757, versionLabel: "G", question: "Lös ekvationen \\( x^{10}=6 \\) och svara med en decimals noggrannhet.", solution: "Svar: \\( x_1 \\approx 1,2 \\) och \\( x_2 \\approx -1,2 \\)." },
 ] },
 { groupId: "Potensekvationer med balansmetod", area: "Potenslagar och potensekvationer", subArea: "Potensekvationer", courses: ["Ma1b", "Ma1c", "Ma2a", "Ma2b", "Ma2c"], difficulty: 1, versions: [
 { id: 758, versionLabel: "A", question: "Lös ekvationen \\( 2x^2=18 \\).", solution: "Svar: \\( x_1=3 \\) och \\( x_2=-3 \\)." },
